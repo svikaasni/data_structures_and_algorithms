@@ -121,7 +121,7 @@ All matching numbers cancel through XOR, leaving only the missing number.
 
 ---
 
-# 3. Number of 1 Bits
+# 3. Number of 1 Bits code
 
 **LeetCode:** 191  
 **Difficulty:** Easy
