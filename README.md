@@ -4,7 +4,7 @@ A collection of LeetCode problems solved using Python, focusing on Bit Manipulat
 
 ---
 
-## 📚 Problems Covered
+## 📚 Problems Covered in the Coding practice
 
 | No. | LeetCode Problem | Problem No. | Difficulty | Topic |
 |---|---|---:|---|---|
