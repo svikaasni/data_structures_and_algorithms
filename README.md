@@ -16,7 +16,7 @@ A collection of LeetCode problems solved using Python, focusing on Bit Manipulat
 
 ---
 
-# 1. Single Number
+# 1. Single Number Code
 
 **LeetCode:** 136  
 **Difficulty:** Easy
