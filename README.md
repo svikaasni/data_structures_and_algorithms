@@ -193,7 +193,7 @@ Here, `k` represents the number of set bits.
 
 ---
 
-# 4. Counting Bits
+# 4. Counting Bits code
 
 **LeetCode:** 338  
 **Difficulty:** Easy
