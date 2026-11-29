@@ -62,7 +62,7 @@ Duplicate numbers cancel each other, leaving the unique number.
 
 ---
 
-# 2. Missing Number
+# 2. Missing Number Code
 
 **LeetCode:** 268  
 **Difficulty:** Easy
