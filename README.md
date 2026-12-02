@@ -1491,3 +1491,108 @@ An `'a'` appears after a `'b'`, so the condition is violated.
 - **Difficulty:** Easy
 - **Language:** Python
 - **Topic:** String
+
+
+---
+
+
+LeetCode 1202 – Smallest String With Swaps
+
+Problem
+
+Difficulty: Medium
+Topics: String, Graph, Union Find (DSU), Sorting
+
+Approach: Disjoint Set Union (DSU)
+
+The goal is to find the lexicographically smallest string by swapping characters at the given index pairs any number of times.
+
+Algorithm
+
+1. Initialize a parent array where each index is its own parent.
+2. Use "find()" with path compression to identify the root of each index.
+3. Use "union()" to connect indices that can be swapped.
+4. Group characters according to their connected components.
+5. Sort the characters in each group in descending order.
+6. Traverse the original string and use "pop()" to retrieve the smallest available character from each group.
+7. Join the characters to obtain the final string.
+
+Python Solution
+
+class Solution:
+    def smallestStringWithSwaps(self, s: str, pairs: List[List[int]]) -> str:
+        parent = list(range(len(s)))
+
+        def find(x):
+            if parent[x] != x:
+                parent[x] = find(parent[x])
+            return parent[x]
+
+        def union(a, b):
+            pa = find(a)
+            pb = find(b)
+
+            if pa != pb:
+                parent[pa] = pb
+
+        for a, b in pairs:
+            union(a, b)
+
+        groups = {}
+
+        for i in range(len(s)):
+            root = find(i)
+            if root not in groups:
+                groups[root] = []
+            groups[root].append(s[i])
+
+        for group in groups.values():
+            group.sort(reverse=True)
+
+        result = []
+
+        for i in range(len(s)):
+            root = find(i)
+            result.append(groups[root].pop())
+
+        return ''.join(result)
+
+Example
+
+Input:
+
+s = "dcab"
+pairs = [[0, 3], [1, 2]]
+
+Output:
+
+"bacd"
+
+Explanation:
+
+- Connected component 1: Indices "[0, 3]", characters "d, b".
+- Connected component 2: Indices "[1, 2]", characters "c, a".
+- Sort each group and place the smallest character at the smallest available index.
+
+Final string: ""bacd"".
+
+Complexity Analysis
+
+Let "n" be the length of the string and "m" be the number of pairs.
+
+- Time Complexity: "O(n log n + m × α(n))"
+- Space Complexity: "O(n)"
+
+Here, "α(n)" is the inverse Ackermann function, which is nearly constant.
+
+Key Concepts Learned
+
+- Disjoint Set Union (DSU)
+- Path Compression
+- Connected Components
+- Lexicographical Ordering
+- Sorting
+
+Key Takeaway
+
+When multiple indices are connected through swap operations, they form a connected component. Characters can be rearranged freely within that component. Sorting each component independently produces the lexicographically smallest possible string.
